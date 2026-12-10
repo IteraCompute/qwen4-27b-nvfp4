@@ -1,24 +1,46 @@
-# Qwen4-27B NVFP4
+<div align="center">
+
+<p align="center">
+  <a href="https://iteracompute.com">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/IteraCompute/.github/main/assets/brand/iteracompute-wordmark-dark.svg">
+      <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/IteraCompute/.github/main/assets/brand/iteracompute-wordmark-light.svg">
+      <img alt="IteraCompute" src="https://raw.githubusercontent.com/IteraCompute/.github/main/assets/brand/iteracompute-wordmark-light.svg" width="240">
+    </picture>
+  </a>
+</p>
+
+# Qwen4-27B NVFP4 — ModelOpt Preparation Toolkit
+
+**Community NVIDIA Model Optimizer `NVFP4` preparation workflow for a prospective dense `Qwen4-27B` release by [IteraCompute](https://iteracompute.com/).**
 
 [![CI](https://github.com/IteraCompute/qwen4-27b-nvfp4/actions/workflows/ci.yml/badge.svg)](https://github.com/IteraCompute/qwen4-27b-nvfp4/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/code-MIT-blue.svg)](LICENSE)
+[![Shipped Qwen4-35B-A3B NVFP4](https://img.shields.io/badge/Live_Now-Qwen4--35B--A3B--NVFP4-087DFF?style=flat-square&logo=huggingface&logoColor=white)](https://huggingface.co/IteraCompute/Qwen4-35B-A3B-NVFP4)
+[![Active Toolkit](https://img.shields.io/badge/Active_Multi--Model_Toolkit-qwen4--35b--a3b--quant-090D16?style=flat-square&logo=github)](https://github.com/IteraCompute/qwen4-35b-a3b-quant)
+[![License: MIT](https://img.shields.io/badge/License-MIT-10B981?style=flat-square)](LICENSE)
 
-An independent community project by [IteraCompute](https://iteracompute.com) preparing a reproducible NVFP4 quantization and release workflow for the anticipated Qwen4-27B model.
+</div>
 
-**Status: preparation only.** There are no Qwen4 model weights, benchmark results, or validated Qwen4 compatibility in this repository. The final model ID, architecture, license, and supported inference engines must be confirmed after the official release. This project is not affiliated with Qwen or NVIDIA.
+---
 
-**中文：** 本仓库提前准备 Qwen4-27B 的 NVFP4 量化与发布流程。当前只有工具和文档，没有模型权重或已验证的性能结果。模型正式发布后，先确认架构与许可证，再进行校准、Blackwell 推理验证和质量评测。本项目独立维护，不代表 Qwen 官方。当前不启用定时模型检测。
+> **Looking for ready-to-run Qwen4 NVFP4 & MXFP4 checkpoints today?**  
+> Our production **Qwen4-35B-A3B** quantizations are **already live and public on Hugging Face**:
+> - **[`IteraCompute/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/IteraCompute/Qwen4-35B-A3B-NVFP4)** — `24.58 GiB` GPU weights (`-63.7%` vs BF16), `20.479 dB` SQNR, single 32 GB RTX 5090 ready
+> - **[`IteraCompute/Qwen4-35B-A3B-MXFP4`](https://huggingface.co/IteraCompute/Qwen4-35B-A3B-MXFP4)** — `23.64 GiB` GPU weights (`-65.1%` vs BF16), `18.897 dB` SQNR, Blackwell + Hopper/Ampere Marlin + ROCm
+> - **Active Multi-Model Quantization Toolkit (`27` public checkpoints):** [`IteraCompute/qwen4-35b-a3b-quant`](https://github.com/IteraCompute/qwen4-35b-a3b-quant) · [Hugging Face Collection](https://huggingface.co/collections/IteraCompute/nvfp4-and-mxfp4-open-weight-quantizations-6b17b7402d966c3919ccd775)
+>
+> **Status of this repository (`qwen4-27b-nvfp4`):** Preparation template only for a prospective dense `Qwen4-27B` release. There are no `Qwen4-27B` model weights, benchmark results, or validated `Qwen4-27B` compatibility in this repository. This project is independent and unaffiliated with Qwen or NVIDIA.
 
-## What is ready
+## What Is Ready Here
 
-- A small wrapper around NVIDIA's official Model Optimizer PTQ example, with a pinned upstream commit, explicit source revision, dry-run mode, and run provenance.
+- A reproducible wrapper around NVIDIA's official Model Optimizer PTQ example, with a pinned upstream commit, explicit source revision, dry-run mode, and run provenance.
 - A CPU-only artifact preflight that checks NVFP4 metadata, packed weight headers, tokenizer files, and shard completeness, then generates SHA-256 checksums.
-- CI, automatic assignment of new issues to the maintainer, and a pull request template.
+- CI, automatic issue assignment, and a pull request template.
 - A [release checklist](docs/RELEASE.md) and a [Hugging Face model card template](templates/MODEL_CARD.md).
 
-Model Optimizer supports NVFP4 export for several existing Qwen architectures. Qwen4 support is still unverified; see the [official support matrix](https://github.com/NVIDIA/Model-Optimizer/tree/2758c046fbe041c5a645b360c71c384e227a8308/examples/hf_ptq). NVFP4 inference requires compatible NVIDIA Blackwell hardware and engine support. Calibration memory must be budgeted for the original model, activations, and export buffers, not just the eventual 4-bit checkpoint.
+Model Optimizer supports NVFP4 export for several existing Qwen architectures. Dense `Qwen4-27B` support remains unverified until an official upstream release exists; see the [official support matrix](https://github.com/NVIDIA/Model-Optimizer/tree/2758c046fbe041c5a645b360c71c384e227a8308/examples/hf_ptq). NVFP4 inference requires compatible NVIDIA Blackwell hardware and engine support.
 
-## Prepare a GPU environment
+## Prepare a GPU Environment
 
 The toolkit itself uses Python 3.11+ and the standard library. GPU quantization uses the dependencies of the pinned upstream checkout. Run the following in a Linux CUDA environment, after checking its PyTorch/CUDA requirements:
 
@@ -30,11 +52,11 @@ git -C ../Model-Optimizer checkout 2758c046fbe041c5a645b360c71c384e227a8308
 python -m pip install '../Model-Optimizer[hf]'
 ```
 
-The pinned version is a starting point. If Qwen4 needs new upstream support, update the pin and review the wrapper in a PR before using it. No remote model code is enabled by this wrapper.
+The pinned version is a starting point. If a future dense `Qwen4-27B` needs new upstream support, update the pin and review the wrapper in a PR before using it. No remote model code is enabled by this wrapper.
 
-## Quantize after the official release
+## Quantize After an Official Dense Release
 
-Replace both placeholders with the confirmed official repository and its full 40-character commit SHA. These are placeholders, not a claim that this model exists:
+Replace both placeholders with the confirmed official repository and its full 40-character commit SHA. These are placeholders, not a claim that a dense `Qwen4-27B` model exists:
 
 ```bash
 python scripts/quantize.py \
@@ -46,7 +68,7 @@ python scripts/quantize.py \
   --dry-run
 ```
 
-Remove `--dry-run` to download the pinned source and run quantization. The initial recipe requests NVFP4 weights and activations, leaving the KV cache at its original precision. It uses 512 calibration samples, sequence length 2048, and batch size 1. These are initial experiment settings, not an accuracy guarantee. Review quantized layer coverage and calibration data against the actual architecture before a real run.
+Remove `--dry-run` to download the pinned source and run quantization. The initial recipe requests NVFP4 weights and activations, leaving the KV cache at its original precision (512 calibration samples, sequence length 2048, batch size 1). Review quantized layer coverage and calibration data against the actual architecture before a real run.
 
 After GPU and quality evaluation, run:
 
@@ -54,7 +76,7 @@ After GPU and quality evaluation, run:
 python scripts/validate_artifact.py artifacts/Qwen4-27B-NVFP4
 ```
 
-This is a structural preflight; it cannot establish numerical accuracy or inference compatibility. Follow [the release checklist](docs/RELEASE.md) before uploading to HF or creating a GitHub model release. No automatic uploads, scheduled model checks, or paid GPU jobs are enabled.
+This is a structural preflight; it cannot establish numerical accuracy or inference compatibility. Follow [the release checklist](docs/RELEASE.md) before uploading to Hugging Face or creating a GitHub release.
 
 ## Development
 
@@ -64,6 +86,22 @@ python -m unittest discover -s tests -v
 
 Contribute through a PR; `main` requires the `tests` CI check. Open an [issue](https://github.com/IteraCompute/qwen4-27b-nvfp4/issues) for architecture support, calibration, evaluation, or packaging work.
 
+---
+
+## 中文说明
+
+本仓库为潜在稠密版 **`Qwen4-27B`** 提前准备的 NVIDIA Model Optimizer `NVFP4` 量化与校验工作流模板。当前不包含 `Qwen4-27B` 模型权重或评测数据；如需立即部署**已公开发布的 Qwen4 量化权重**，请直接前往：
+- **[`IteraCompute/Qwen4-35B-A3B-NVFP4`](https://huggingface.co/IteraCompute/Qwen4-35B-A3B-NVFP4)** & **[`MXFP4`](https://huggingface.co/IteraCompute/Qwen4-35B-A3B-MXFP4)**（单卡 32 GB RTX 5090 可部署，已通过全量结构校验与 `SHA256SUMS` 核验）
+- 活跃多模型量化工具仓：**[`IteraCompute/qwen4-35b-a3b-quant`](https://github.com/IteraCompute/qwen4-35b-a3b-quant)**（支持 11 个模型家族、27 套公开量化权重）
+
 ## License
 
-The toolkit code is [MIT licensed](LICENSE). Model weights, tokenizers, and calibration datasets keep their own upstream licenses. Confirm the official Qwen4 terms before redistributing any derived checkpoint.
+The toolkit code is [MIT licensed](LICENSE). Model weights, tokenizers, and calibration datasets keep their own upstream licenses.
+
+---
+
+<div align="center">
+
+Maintained by **[IteraCompute](https://iteracompute.com/)** · [Hugging Face Organization](https://huggingface.co/IteraCompute) · [NVFP4 & MXFP4 Collection](https://huggingface.co/collections/IteraCompute/nvfp4-and-mxfp4-open-weight-quantizations-6b17b7402d966c3919ccd775)
+
+</div>
